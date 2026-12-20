@@ -1,0 +1,44 @@
+# Configurazione dell'installer Windows (electron-builder)
+appId: app.base44.cenereorbitale
+productName: Cenere Orbitale
+copyright: Copyright © 2026 Pow3r2000
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - build/icon.png
+  - package.json
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+  artifactName: Cenere-Orbitale-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Cenere Orbitale
+  uninstallDisplayName: Cenere Orbitale
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - it_IT
+  language: "1040"
+
+# Gli aggiornamenti vengono letti dalle release pubbliche di questo repository.
+# Ogni build crea una bozza: arriva ai giocatori solo quando premi "Publish release".
+publish:
+  provider: github
+  owner: Pow3r2000
+  repo: Cenere-Orbitale
+  releaseType: draft
